@@ -1,0 +1,19 @@
+dsh-task-toast-summary
+======================
+
+The Windows toast helpers in lib/notify.ps1, lib/focus-window.ps1 and
+lib/focus-launcher.vbs are derived from the MIT-licensed project:
+
+  dsh-taskcompletednotification-plugin
+  Copyright (c) 2026 S1m0n1314
+  https://github.com/S1m0n1314/dsh-TaskCompletedNotification-plugin
+  License: MIT
+
+Event wiring and branding/click-to-focus ideas also follow that project.
+Changes in this plugin: task-summary extraction from assistant messages,
+toast body with "已完成：<summary>" / "需要你确认：…" / "需要授权：…",
+new package identity, plugin-owned listener disposal, stricter subagent
+detection, process-bound window focusing, pending-human confirmation with
+one-shot session navigation, and a focused regression suite.
+
+The original MIT license text is reproduced in LICENSE.

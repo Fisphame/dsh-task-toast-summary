@@ -1,0 +1,14 @@
+# dsh-task-toast-summary bundle patch.
+# One insert over the profile tree; the row activates when this package is
+# installed as a profile bundle (dsh plugin --profile desktop add <dir>).
+- insert:
+    - id: dsh-task-toast-summary
+      name: 'dsh-task-toast-summary'
+      config:
+        enabled: true
+        notifyOnTurnEnd: true
+        notifyOnQuestion: true
+        notifyOnApproval: true
+        suppressTurnEndAfterAsk: false
+        summaryChars: 80
+        attentionGraceMs: 1500

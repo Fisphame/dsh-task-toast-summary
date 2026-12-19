@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Task completion toast with summary（本地开发）",
+    "description": "Shows a task-completion summary and reminds once when a question or approval is still waiting for you. Click the notification to open that waiting session."
+  }
+}

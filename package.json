@@ -1,0 +1,67 @@
+{
+  "name": "dsh-task-toast-summary",
+  "version": "1.0.3",
+  "type": "module",
+  "description": "Windows toast notifications for DeepSeek Harness Desktop: task completion with a one-line summary, plus question and approval reminders.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zeroalpha-cn/dsh-task-toast-summary.git"
+  },
+  "homepage": "https://github.com/Zeroalpha-cn/dsh-task-toast-summary#readme",
+  "bugs": {
+    "url": "https://github.com/Zeroalpha-cn/dsh-task-toast-summary/issues"
+  },
+  "engines": {
+    "node": ">=22.19.0",
+    "dsh": "^0.3.0-rc.4"
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "client.js",
+    "locale",
+    "cordis.patch.yml",
+    "README.md",
+    "INSTALL.md",
+    "NOTICE",
+    "install.cmd",
+    "tools"
+  ],
+  "scripts": {
+    "check": "node --check lib/index.js && node --check lib/attention.js && node --check client.js",
+    "test": "node tools/smoke.mjs",
+    "toast": "node tools/send-test-toast.mjs"
+  },
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "cordis",
+    "windows",
+    "notification",
+    "toast",
+    "summary"
+  ],
+  "dsh": {
+    "category": "extension",
+    "displayName": "任务完成弹窗（带摘要）（本地开发）",
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "meta": {
+    "title": "任务完成弹窗（带摘要）（本地开发）",
+    "description": "任务完成时弹出摘要；提问或授权申请仍等待人工处理时提醒一次，点击提醒可直达对应会话。"
+  }
+}
