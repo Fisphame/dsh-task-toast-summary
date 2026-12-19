@@ -2,7 +2,7 @@
 
 给 **DeepSeek Harness 桌面版** 加一个右下角通知：一轮任务跑完时，弹窗会告诉你**刚完成了什么**。有权限申请或问题仍在等你处理时，即使你正在别的应用里或看着别的会话，也会提醒。
 
-GitHub 仓库：<https://github.com/Zeroalpha-cn/dsh-task-toast-summary> · [下载 v1.0.3 安装包](https://github.com/Zeroalpha-cn/dsh-task-toast-summary/releases/latest)
+GitHub 仓库：<https://github.com/Zeroalpha-cn/dsh-task-toast-summary> · [下载 v1.0.3 安装包](https://github.com/Zeroalpha-cn/dsh-task-toast-summary/releases/download/v1.0.3/dsh-task-toast-summary-1.0.3.zip)
 
 ## 弹窗长什么样
 
