@@ -1,63 +1,64 @@
-# 安装 dsh-task-toast-summary 1.0.3
+# 安装 dsh-task-toast-summary 1.0.4
 
-面向 **DeepSeek Harness 官方桌面版（Windows）**。本版按 DSH `0.3.0-rc.4` 的接口核对，并在 `package.json` 声明 `engines.dsh: ^0.3.0-rc.4`。不需要管理员权限，也不需要联网。
+面向 **DeepSeek Harness 官方桌面版（Windows）**，按 DSH `0.3.0-rc.4` 系列接口核对。不需要管理员权限，也不需要联网。
 
-## 如果要把安装步骤交给 dsh 自己执行
+## 先看：避免“包不可用 / cannot resolve profile bundle”
 
-把下面整段复制给 dsh：
+- 这个压缩包解开后的**最外层目录必须叫 `dsh-task-toast-summary`**。不要把它改名成带版本号的 `dsh-task-toast-summary-1.0.3`。
+- 不要把解压目录放进 `%USERPROFILE%\.dsh\profiles\desktop`，尤其不要放在里面的 `DownLoad` 文件夹。那里是 DSH 的配置目录，不是插件源码目录。
+- 安装后 DSH 的插件标识是 `dsh-task-toast-summary`，不是 `dsh-task-toast-summary-1.0.3`。
+- 不要在插件页输入压缩包的路径。要先用资源管理器解压，再把**解压后的目录**交给安装器。
 
-> 请帮我安装 DeepSeek Harness 桌面版的通知插件。先把压缩包解压到一个以后不会删除的固定目录（例如 `C:\plugins\dsh-task-toast-summary-1.0.3`），然后用**桌面版自带的 dsh 命令**执行 `dsh plugin --profile desktop add "<解压后的目录>"`。如果 PATH 里找不到 dsh，用桌面版「应用 → 管理 dsh 命令…」注册命令，或直接用安装目录里的 `resources\runtime\cli\bin\dsh.cmd`。装完告诉我，不要改动 profile 里其它插件的配置。
+> 如果看到报错：`cannot resolve profile bundle "dsh-task-toast-summary-1.0.3"`，说明之前把带版本号的文件夹名登记成了包名。请先在 DSH 插件页卸载那条异常的 `dsh-task-toast-summary-1.0.3`，再按本页重新安装新版。
 
-## 手动安装
+## 最简单的安装方法
 
-1. **完全退出 DSH 桌面板**（关窗口可能只是隐藏到托盘，托盘图标也要退出）。
-2. 解压压缩包，得到 `dsh-task-toast-summary-1.0.3/` 目录。放到一个以后不删的位置，例如 `C:\plugins\dsh-task-toast-summary-1.0.3`。
-3. 打开 PowerShell，执行（把路径换成实际解压位置）：
+1. **完全退出 DSH 桌面版**（托盘图标也要退出）。
+2. 把 `dsh-task-toast-summary-1.0.4.zip` 解压到一个固定且不会被清理的位置，例如：`C:\DSHPlugins\dsh-task-toast-summary`。解压后该目录里应直接看到 `package.json`、`install.cmd` 和 `lib`。
+3. 双击解压目录里的 **`install.cmd`**。它会调用 DSH 的官方命令，把当前目录作为本地插件登记到 desktop profile。
+4. 脚本结束后重新打开 DSH 桌面版，在「插件」里确认出现 `dsh-task-toast-summary`，且不再显示「包不可用」。
 
-   ```powershell
-   dsh plugin --profile desktop add "C:\plugins\dsh-task-toast-summary-1.0.3"
-   ```
+## 如果双击安装脚本失败
 
-   找不到 `dsh` 时，用桌面版安装目录下的命令，常见位置是：
+如果提示找不到 `dsh`，直接在 PowerShell 里使用 DSH 自带的命令（把解压路径换成你自己的）：
 
-   ```powershell
-   & "C:\Program Files (x86)\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "C:\plugins\dsh-task-toast-summary-1.0.3"
-   ```
+```powershell
+& "C:\Program Files (x86)\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "C:\DSHPlugins\dsh-task-toast-summary"
+```
 
-   路径因安装方式而异；也可以先在桌面版菜单里点「应用 → 管理 dsh 命令…」把命令注册进 PATH。
+桌面版实际安装目录不同时，使用该安装目录下的 `resources\runtime\cli\bin\dsh.cmd`；也可以在 DSH 菜单「应用 → 管理 dsh 命令…」注册 `dsh` 命令后再运行：
 
-4. 完全退出并重启 DSH 桌面板。点击直达依赖 Client 配套模块与浏览器端新版本；若当前界面仍缓存旧模块，请刷新界面或完整重启一次（托盘图标也要退出）。
-5. 验证完成提醒：随便让 dsh 做一件小事，等这轮结束，右下角应出现标题「DSH 任务提醒」、正文以「已完成：」开头的通知。也可以在解压目录里跑：
+```powershell
+dsh plugin --profile desktop add "C:\DSHPlugins\dsh-task-toast-summary"
+```
 
-   ```powershell
-   node tools/send-test-toast.mjs "测试一下"
-   ```
+成功后彻底退出并重新打开 DSH。
 
-   如果系统通知被关掉，到 `设置 → 系统 → 通知` 里打开「DSH 任务提醒」的权限。
+## 验证
+
+- 插件页应显示 `dsh-task-toast-summary-1.0.4`（标识仍是 `dsh-task-toast-summary`），状态正常。
+- 让 DSH 完成一个小任务，右下角应出现「DSH 任务提醒」；点击通知应打开产生该通知的会话。
+- 在解压目录里也可以运行 `node tools/send-test-toast.mjs "测试一下"` 发一条测试通知。
+- 如果系统通知被关闭，到 Windows「设置 → 系统 → 通知」允许「DSH 任务提醒」。
 
 ## 常见问题
 
-- **装完没反应**：确认插件出现在 `设置 → 插件` 列表里，且 profile 是 `desktop`；确认已完全退出并重启桌面版。
-- **通知发送者显示成 Windows PowerShell**：`registerAppId: false` 被设了，或注册表写入失败；查看 `%USERPROFILE%\.dsh\dsh-task-toast-summary\log.ndjson` 的 `app id registration failed` 记录，修正后重启。
-- **点通知没把窗口拉起来**：检查 `focusOnClick` 是否为 `true`，并查看 `focus.log`；新版聚焦按记录的 DSH 可执行文件匹配，不再依赖窗口标题。
-- **点通知只把窗口拉到前台，没有打开对应会话**：确认当前界面已刷新或重启以加载新版 `client.js`，且令牌未使用、未超过 24 小时。只有 Client 未加载、令牌已用/过期、会话已无法打开或 DSH 导航失败时才退回仅聚焦；处于专注助手等状态时还会受系统通知策略影响。
-- **怎么验证等待提醒**：让模型触发一个需要你判断的问题或权限申请，先不要处理。约 1.5 秒后应只弹一次；先在 DSH 内快速回答一个请求则不应弹。
-- **想少弹一点**：设 `suppressTurnEndAfterAsk: true`，本轮实际弹过询问/授权提醒后，就不再弹完成通知。
+- **检查插件是否已经登记**：运行 `dsh plugin --profile desktop list`，或看 DSH 插件页。
+- **卸载异常条目**：优先在 DSH 插件页对 `dsh-task-toast-summary-1.0.3` 点「卸载」。命令行可运行 `dsh plugin --profile desktop remove dsh-task-toast-summary-1.0.3`。
+- **通知没有文字/听不到等系统问题**：查看 `%USERPROFILE%\.dsh\dsh-task-toast-summary\log.ndjson`。
+- **点击提醒只聚焦、不切换会话**：确认加载的是本版 Client 模块，并刷新或完全重启 DSH。
 
 ## 它会改动什么
 
-- `%USERPROFILE%\.dsh\dsh-task-toast-summary\`：主日志、聚焦日志、通知暂存、点击处理器副本和只含随机令牌的临时点击交接文件。
-- `HKCU\Software\Classes\AppUserModelId\Dsh.TaskToastSummary.Notify`：通知署名与图标。
-- `HKCU\Software\Classes\dsh-task-toast-summary`：点击通知拉起窗口并交接一次性会话导航令牌的协议。
-- 每次通知启动一个 powershell.exe，约 1 秒后退出。
-- 在 DSH 已有的本机 Web 服务上注册只接受一次性随机令牌的同源导航消费入口，仍受 DSH 来源检查保护并兼容桌面版 IPC bridge；不新增监听端口，不访问外网，也不授予审批或回答权限。
-
-不联网、不写系统目录、不需要管理员权限。
+- `%USERPROFILE%\.dsh\profiles\desktop`：通过 DSH 官方插件机制登记本地插件链接。
+- `%USERPROFILE%\.dsh\dsh-task-toast-summary\`：日志、通知暂存、点击处理器副本与一次性导航令牌交接文件。
+- 当前用户注册表中的通知署名与自定义点击协议。
+- 不联网、不写系统目录、不需要管理员权限，也不修改审批或回答结果。
 
 ## 卸载
 
-```
+```powershell
 dsh plugin --profile desktop remove dsh-task-toast-summary
 ```
 
-重启桌面版协议键不会自动删除，彻底清理方法见 `README.md`。
+重启 DSH。协议键、通知署名注册表项和 `%USERPROFILE%\.dsh\dsh-task-toast-summary\` 不会自动删除，详细清理方法见 README.md。

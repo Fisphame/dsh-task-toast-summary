@@ -1,6 +1,6 @@
 {
   "name": "dsh-task-toast-summary",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "type": "module",
   "description": "Windows toast notifications for DeepSeek Harness Desktop: task completion with a one-line summary, plus question and approval reminders.",
   "license": "MIT",
